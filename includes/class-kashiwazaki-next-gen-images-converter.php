@@ -228,6 +228,25 @@ final class Kashiwazaki_Next_Gen_Images_Converter {
 		$real_base = realpath( $base );
 		$seen      = array();
 		$files     = array();
+
+		// アップロードした元の画像（大きな画像を WordPress が縮小していれば、縮小する前のもの）。
+		// サイズ違いの画像に情報（撮影者・著作権・撮影日時など）が入っていないとき、ここから読んで補う。
+		$origin_rel = $rel;
+		if ( is_array( $metadata ) && ! empty( $metadata['original_image'] ) && is_string( $metadata['original_image'] ) ) {
+			$origin_rel = $dir . wp_basename( $metadata['original_image'] );
+		}
+		$origin = null;
+		if ( self::is_safe_relative_path( $origin_rel ) && is_file( $base . '/' . $origin_rel ) ) {
+			$origin_real = realpath( $base . '/' . $origin_rel );
+			$origin_type = wp_check_filetype( $origin_rel );
+			if ( false !== $origin_real && false !== $real_base && 0 === strpos( wp_normalize_path( $origin_real ), wp_normalize_path( $real_base ) . '/' ) && ! empty( $origin_type['type'] ) ) {
+				$origin = array(
+					'path' => $base . '/' . $origin_rel,
+					'mime' => $origin_type['type'],
+				);
+			}
+		}
+
 		foreach ( $candidates as $candidate ) {
 			list( $key, $crel, $mime ) = $candidate;
 			if ( ! self::is_safe_relative_path( $crel ) || isset( $seen[ $crel ] ) ) {
@@ -245,12 +264,16 @@ final class Kashiwazaki_Next_Gen_Images_Converter {
 				continue;
 			}
 			$seen[ $crel ] = true;
-			$files[]       = array(
+			$file          = array(
 				'key'  => $key,
 				'rel'  => $crel,
 				'path' => $path,
 				'mime' => $mime,
 			);
+			if ( null !== $origin && $origin['path'] !== $path ) {
+				$file['origin'] = $origin;
+			}
+			$files[] = $file;
 		}
 		return $files;
 	}
@@ -1189,6 +1212,9 @@ final class Kashiwazaki_Next_Gen_Images_Converter {
 			'quality'  => (int) ( 'webp' === $format ? $settings['webp_quality'] : $settings['avif_quality'] ),
 			'lossless' => self::lossless_wanted( $f['mime'], $format ),
 			'deadline' => isset( $args['engine_deadline'] ) ? (float) $args['engine_deadline'] : 0.0, // 0 は締め切りなし。
+			'origin'   => isset( $f['origin'] ) ? $f['origin'] : null, // 画像の中の情報を補うための、アップロードした元の画像。
+			// 「軽くならなければ保存しない」がオンのとき、元の画像から補った分で、このサイズの画像以上の大きさになるなら補わない（変換を優先する）。
+			'metadata_max_bytes' => ! empty( $settings['only_if_smaller'] ) ? (int) $src_size : 0,
 		);
 
 		$tmp = $dest . '.' . wp_generate_password( 8, false ) . '.tmp';

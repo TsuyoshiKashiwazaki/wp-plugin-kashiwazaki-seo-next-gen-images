@@ -2,6 +2,19 @@
 
 主な変更を [Keep a Changelog](https://keepachangelog.com/ja/1.0.0/) の形式で記録しています。
 
+## [1.0.5] - 2026-12-20
+
+### Added
+- 元の画像に入っている情報（撮影者・著作権・撮影日時・カメラの機種・撮影場所・説明文など。EXIF・XMP・IPTC）を、変換した WebP・AVIF にも入れるようにした。これまでは、変換した画像にこれらの情報が残らなかった。
+- EXIF と XMP は、元のまま入れる。変えるのは向きの値だけ（画像そのものを正しい向きに回してあるため、「回転なし」にする）。IPTC の古い形式（IIM）と PNG の文字情報は、WebP・AVIF に入れる場所が無いので、同じ意味の XMP の項目にして入れる。
+- サイズ違いの画像（サムネイルなど）に情報が入っていないときは、アップロードした元の画像から読んで入れる。
+- 「軽くならなければ保存しない」がオンのとき、サイズ違いの小さな画像で、元の画像から補うとその画像以上の大きさになる場合は補わない（変換を優先する）。
+- すでに変換した画像に入れるには、「一括変換」タブで「すべて作り直す」をオンにして一括変換を開始する。他のプラグインが作った WebP・AVIF は、これまでどおり上書きしない。
+- 開発者向けに、フィルター `kashiwazaki_next_gen_images_keep_metadata` を追加（false を返すと、情報を入れない）。
+
+### Changed
+- ctkimg のダウンロード先を、番号を固定しない「最新版」へのリンクに変更（管理画面・README・マニュアル）。ctkimg が更新されても、リンクはそのまま使える。
+
 ## [1.0.4] - 2026-12-16
 
 ### Changed
@@ -67,7 +80,8 @@
 - 管理画面: 区画ごとのカード・スイッチ・スライダー・ツールチップで整理。スマホ幅に対応。
 - 一括変換: 進み具合をサーバーに保存。別のページへ移っても進捗が出続け、停止しても続きから再開できる。
 
-[1.0.4]: https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-next-gen-images/compare/v1.0.3...main
+[1.0.5]: https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-next-gen-images/compare/v1.0.4...main
+[1.0.4]: https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-next-gen-images/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-next-gen-images/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-next-gen-images/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-next-gen-images/compare/v1.0.0...v1.0.1

@@ -4,7 +4,7 @@ Tags: webp, avif, image, performance, optimization
 Requires at least: 5.9
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,7 @@ Kashiwazaki SEO Next-Gen Images は、メディアライブラリの画像（JPE
 * 新しくアップロードした画像を自動で変換します（時間制限つき。終わらなかった分は WP-Cron または一括変換で続きを処理）。
 * 既存の画像を、管理画面から 1 枚ずつ順番に一括変換できます。進み具合はサーバーに保存されるので、別のページへ移っても進捗が出続け、見ている間は処理が進みます。止めても、続きから再開できます。大量の画像は WP-CLI からも変換できます。
 * 表示は `<picture>` タグ方式です。AVIF → WebP → 元の画像の順に、ブラウザが使える最初のものを選びます。サーバー側の書き換えルール（.htaccess など）は不要で、ページキャッシュとも衝突しません。
+* 元の画像に入っている情報（撮影者・著作権・撮影日時・カメラの機種・撮影場所・説明文など。EXIF・XMP・IPTC）を、変換した WebP・AVIF にも入れます。
 * 変換できない環境・画像でもサイトの表示は壊れません（その画像は元のまま表示されます）。
 * ライトボックスなど、画像を包み直す他のプラグインとも共存します（自動で対応）。
 * 初期設定では GD・Imagick を使います。ctkimg の場所を指定しない限り、外部プログラムは実行しません。
@@ -28,7 +29,7 @@ Kashiwazaki SEO Next-Gen Images は、メディアライブラリの画像（JPE
 
 「診断」で必要な形式を作れる場合、追加設定は不要です。GD で WebP しか作れないときは、同じサーバーで動く ctkimg で AVIF を補えます。画像は外部に送りません。
 
-[ctkimg 図解マニュアル](https://tsuyoshikashiwazaki.github.io/wp-plugin-kashiwazaki-seo-next-gen-images/ctkimg.html) | [配布ページ](https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/tag/v1.0.0)
+[ctkimg 図解マニュアル](https://tsuyoshikashiwazaki.github.io/wp-plugin-kashiwazaki-seo-next-gen-images/ctkimg.html) | [配布ページ（最新版）](https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/latest)
 
 = 安全のための仕組み =
 
@@ -61,9 +62,9 @@ Kashiwazaki SEO Next-Gen Images は、メディアライブラリの画像（JPE
 
 パソコンではなく WordPress が動くサーバーの OS と CPU に合わせて選びます。
 
-* [Linux x86_64 用 ZIP](https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/download/v1.0.0/ctkimg-linux-x86_64.zip)
-* [Windows x64 用 ZIP](https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/download/v1.0.0/ctkimg-windows-x86_64.zip)
-* [macOS 13 以降・Apple Silicon 用 ZIP](https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/download/v1.0.0/ctkimg-macos-arm64.zip)（実機未確認、Developer ID 署名・公証なし）
+* [Linux x86_64 用 ZIP](https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/latest/download/ctkimg-linux-x86_64.zip)
+* [Windows x64 用 ZIP](https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/latest/download/ctkimg-windows-x86_64.zip)
+* [macOS 13 以降・Apple Silicon 用 ZIP](https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/latest/download/ctkimg-macos-arm64.zip)（実機未確認、Developer ID 署名・公証なし）
 
 パソコンで解凍し、ファイルマネージャーか SFTP で `ctkimg`（Windows は `ctkimg.exe`）を公開フォルダの外に置きます。WordPress に ZIP をインストールする操作ではありません。Linux で PHP が所有者として動く場合は専用フォルダとファイルの権限を `700` にします。
 
@@ -102,6 +103,11 @@ AddType image/avif .avif
 `wp kashiwazaki-next-gen-images convert`（全件）、`wp kashiwazaki-next-gen-images convert 12 34 --force`（指定した画像を作り直す）、`wp kashiwazaki-next-gen-images status`（状況）が使えます。
 
 == Changelog ==
+
+= 1.0.5 =
+* 元の画像に入っている情報（撮影者・著作権・撮影日時・カメラの機種・撮影場所・説明文など。EXIF・XMP・IPTC）を、変換した WebP・AVIF にも入れるようにしました。これまでは、変換した画像にこれらの情報が残りませんでした。
+* サイズ違いの画像（サムネイルなど）に情報が入っていないときは、アップロードした元の画像から読んで入れます。
+* すでに変換した画像に入れるには、「一括変換」タブで「すべて作り直す」をオンにして一括変換を開始してください。他のプラグインが作った WebP・AVIF は、これまでどおり上書きしません。
 
 = 1.0.4 =
 * プラグインの名前を「Kashiwazaki SEO Next-Gen Images」に変更（フォルダ名も wp-plugin-kashiwazaki-seo-next-gen-images に変更）。設定・変換済みの画像はそのまま引き継ぐ。以前のフォルダから入れ替えるときは、古いプラグインを停止してから新しいものを有効化し、古いフォルダはファイルとして消す（管理画面の「削除」を使うと、設定と変換の記録が消える）。

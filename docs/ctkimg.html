@@ -11,7 +11,7 @@
     <nav class="sidebar">
         <div class="sidebar-header">
             <h2 style="color:#fff;">Next-Gen Images</h2>
-            <span class="version">v1.0.4</span>
+            <span class="version">v1.0.5</span>
             <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
         </div>
         <ul>
@@ -44,12 +44,12 @@
         <section id="download">
             <h2>1. サーバーに合う ZIP をダウンロードする</h2>
             <p><strong>選ぶ基準は WordPress が動くサーバーです。</strong> Windows のパソコンで Linux x86_64 のレンタルサーバーを管理している場合は、Linux 用を選びます。</p>
-            <table><thead><tr><th>ctkimg v1.0.0</th><th>解凍して使うファイルと注意点</th></tr></thead><tbody>
-                <tr><td><a href="https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/download/v1.0.0/ctkimg-linux-x86_64.zip">Linux x86_64 ZIP</a></td><td><code>ctkimg</code><br>Intel・AMD の 64 ビット用です。ARM 用ではありません。</td></tr>
-                <tr><td><a href="https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/download/v1.0.0/ctkimg-windows-x86_64.zip">Windows x64 ZIP</a></td><td><code>ctkimg.exe</code><br>NTFS のドライブを使用します。</td></tr>
-                <tr><td><a href="https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/download/v1.0.0/ctkimg-macos-arm64.zip">macOS 13 以降（Apple Silicon） ZIP</a></td><td><code>ctkimg</code><br>試験用です。実機未確認で、Apple の Developer ID 署名・公証はありません。</td></tr>
+            <table><thead><tr><th>ctkimg（最新版）</th><th>解凍して使うファイルと注意点</th></tr></thead><tbody>
+                <tr><td><a href="https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/latest/download/ctkimg-linux-x86_64.zip">Linux x86_64 ZIP</a></td><td><code>ctkimg</code><br>Intel・AMD の 64 ビット用です。ARM 用ではありません。</td></tr>
+                <tr><td><a href="https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/latest/download/ctkimg-windows-x86_64.zip">Windows x64 ZIP</a></td><td><code>ctkimg.exe</code><br>NTFS のドライブを使用します。</td></tr>
+                <tr><td><a href="https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/latest/download/ctkimg-macos-arm64.zip">macOS 13 以降（Apple Silicon） ZIP</a></td><td><code>ctkimg</code><br>試験用です。実機未確認で、Apple の Developer ID 署名・公証はありません。</td></tr>
             </tbody></table>
-            <p><a href="https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/tag/v1.0.0">GitHub: ctkimg v1.0.0</a> ｜ <a href="https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/download/v1.0.0/SHA256SUMS.txt">ファイルの照合用（SHA-256）</a></p>
+            <p><a href="https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/latest">GitHub: ctkimg の配布ページ（最新版）</a> ｜ <a href="https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/latest/download/SHA256SUMS.txt">ファイルの照合用（SHA-256）</a></p>
             <p>表の ZIP はすぐ使える実行ファイル入りです。「Code → Download ZIP」「Source code」や再リンク用ファイルは開発者向けで、この手順では使いません。</p>
             <h3>管理画面から選ぶ場合</h3>
             <p>プラグイン一覧の「ctkimg の入手と設定」を押すと、「詳細設定」の該当箇所が開きます。「設定」タブの「変換する形式」や「診断」タブからも開けます。「ctkimg 図解マニュアル（別タブ）」はこのページへのリンクです。</p>
@@ -98,7 +98,7 @@
                 <tr><td>ファイルを実行できません／所有者以外が書き換えられる状態です</td><td>ファイルと専用フォルダの両方で、PHP が実行でき、ほかの利用者が書き換えられない権限になっているか確認します。</td></tr>
                 <tr><td>試しの変換に失敗しました</td><td>OS・CPU、実行制限、作業用フォルダの空き容量と書き込み、ハードリンクの可否を確認します。外部実行が禁止された環境では、GD・Imagick で作れる形式を使います。</td></tr>
                 <tr><td>JPEG は成功するのに PNG・GIF の AVIF ができない</td><td>初期設定の「PNG・GIF は劣化なしで変換」がオンなら AVIF は作りません。劣化なしの WebP は対応する GD または Imagick が必要です。画質の変化を許容できる場合だけ、オフにして変換します。</td></tr>
-                <tr><td>大きな画像だけ失敗する</td><td>ctkimg v1.0.0 の上限は 2,400 万画素、入出力ファイルはそれぞれ 128 MiB です。プラグインの最大サイズを上げても、この上限は変わりません。</td></tr>
+                <tr><td>大きな画像だけ失敗する</td><td>ctkimg の上限は 2,400 万画素、入出力ファイルはそれぞれ 128 MiB です。プラグインの最大サイズを上げても、この上限は変わりません。</td></tr>
             </tbody></table>
         </section>
         <section id="stop">
@@ -113,7 +113,7 @@
         </nav>
         <footer class="manual-footer">
             <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-            <p>プラグイン: Kashiwazaki SEO Next-Gen Images v1.0.4</p>
+            <p>プラグイン: Kashiwazaki SEO Next-Gen Images v1.0.5</p>
         </footer>
     </main>
     <div class="lightbox"></div>

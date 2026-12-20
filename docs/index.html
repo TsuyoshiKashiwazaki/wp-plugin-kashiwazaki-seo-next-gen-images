@@ -11,7 +11,7 @@
     <nav class="sidebar">
         <div class="sidebar-header">
             <h2 style="color:#fff;">Next-Gen Images</h2>
-            <span class="version">v1.0.4</span>
+            <span class="version">v1.0.5</span>
             <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
         </div>
         <ul>
@@ -40,6 +40,13 @@
 <div class="feature-card"><h3>元の画像は安全</h3><p>元の画像は削除も上書きもしません。いつでも元の表示に戻せます。ほかの画像最適化プラグインとも、表示が壊れないように共存します。</p></div>
 </div></section>
 <figure class="infographic"><img src="images/infographics/overview-flow.png" alt="画像をアップロードしてから軽い画像が表示されるまでの全体像" class="lightbox-trigger"><figcaption>アップロード → WebP・AVIF を作成 → 対応ブラウザに表示。元の画像はそのまま残ります</figcaption></figure>
+<section id="rights"><h2>画像の中の情報の引き継ぎ</h2>
+<p>元の画像に入っている情報（撮影者・著作権・撮影日時・カメラの機種・撮影場所・説明文など）を、変換した WebP・AVIF にも入れます。設定は不要です。</p>
+<table><thead><tr><th style="width:55%;">元の画像に入っている情報</th><th>変換した画像</th></tr></thead><tbody><tr><td>EXIF（撮影日時・カメラの機種・レンズ・撮影場所（GPS）・撮影者・著作権・説明文など）</td><td>元のまま入れます</td></tr><tr><td>XMP（撮影者・著作権・クレジット・ライセンス・説明文・キーワードなど）</td><td>元のまま入れます</td></tr><tr><td>IPTC の古い形式（題名・説明・キーワード・作成者・著作権・クレジット・撮影日・撮影地など）</td><td>同じ意味の XMP の項目にして入れます</td></tr><tr><td>PNG の文字情報（作者・著作権・題名・説明・出どころ）</td><td>同じ意味の XMP の項目にして入れます</td></tr><tr><td>画像の向きの値</td><td>「回転なし」にします（画像そのものを、正しい向きに回してあります）</td></tr></tbody></table>
+<p>サイズ違いの画像（サムネイルなど）に情報が入っていないときは、アップロードした元の画像から読んで入れます。IPTC の古い形式と XMP に同じ項目があるときは、XMP の値を使います。</p>
+<div class="callout callout-tip"><strong>すでに変換した画像に入れるには</strong><p><a href="bulk.html">「一括変換」タブ</a>で「すべて作り直す」をオンにして、「一括変換を開始」を押します。</p></div>
+<div class="callout callout-warning"><strong>撮影場所も入ります</strong><p>元の画像に撮影場所（GPS）が入っていれば、変換した画像にも入ります。公開したくない情報は、アップロードする前に元の画像から消してください。</p></div>
+<div class="callout callout-note"><strong>情報が入らない場合</strong><p>元の画像に情報が入っていない場合は、変換した画像にも入りません。「軽くならなければ保存しない」がオンのとき、サイズ違いの小さな画像で、元の画像から補うとその画像以上の大きさになる場合は補いません。他のプラグインが作った WebP・AVIF は上書きしないので、中身は変わりません。</p></div></section>
 <section><h2>SEO / GEO における強み</h2>
 <h3>SEO（検索エンジン）</h3>
 <p>画像を軽くすると、ページの読み込みが速くなる助けになります。表示速度は検索エンジンがページの使いやすさを見るときの要素の 1 つとされています。ただし、順位はほかの多くの要素で決まるため、このプラグインだけで順位が上がるとは限りません。</p>
@@ -57,7 +64,7 @@
         </nav>
         <footer class="manual-footer">
             <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-            <p>プラグイン: Kashiwazaki SEO Next-Gen Images v1.0.4</p>
+            <p>プラグイン: Kashiwazaki SEO Next-Gen Images v1.0.5</p>
         </footer>
     </main>
     <div class="lightbox"></div>

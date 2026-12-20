@@ -11,7 +11,7 @@
     <nav class="sidebar">
         <div class="sidebar-header">
             <h2 style="color:#fff;">Next-Gen Images</h2>
-            <span class="version">v1.0.4</span>
+            <span class="version">v1.0.5</span>
             <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
         </div>
         <ul>
@@ -51,6 +51,10 @@
 <h3>以前の版で作った PNG・GIF の WebP を、完全な劣化なしで作り直したい</h3>
 <p><strong>原因:</strong> 以前の版では、Imagick で作る「劣化なし」の WebP が、画質の設定のために完全な劣化なしになっていませんでした（見た目の違いはごくわずかです）。この版からは、Imagick で作るときも劣化なしで作ります（目に見える画素が元と同じになります。16 ビットの PNG は WebP の形式の上で 8 ビットになります。サーバーの PHP の GD で作るときは、半透明の部分の透明度がわずかに丸められます）。すでにある WebP は自動では作り直しません。</p>
 <div class="step"><div class="step-number">1</div><div class="step-body"><p>「設定」タブで「PNG・GIF は劣化なしで変換」がオンになっていることを確かめます。</p></div></div><div class="step"><div class="step-number">2</div><div class="step-body"><p>「一括変換」タブで「すべて作り直す」をオンにして、「一括変換を開始」を押します。劣化なしにすると元より大きくなる画像は、「軽くならなければ保存しない」の設定に従って WebP を作らず、元の画像を表示します。</p></div></div>
+<h3>変換した画像に撮影者・著作権・撮影日時などの情報が入っていない</h3>
+<p><strong>原因:</strong> 以前の版で変換した画像、元の画像に情報が入っていない画像、他のプラグインが作った WebP・AVIF のいずれかです。入れる情報は<a href="index.html#rights">画像の中の情報の引き継ぎ</a>を見てください。</p>
+<div class="step"><div class="step-number">1</div><div class="step-body"><p>元の画像に、情報が入っていることを確かめます。入っていなければ、情報を入れた画像をアップロードし直します。</p></div></div><div class="step"><div class="step-number">2</div><div class="step-body"><p>「一括変換」タブで「すべて作り直す」をオンにして、「一括変換を開始」を押します。</p></div></div>
+<div class="callout callout-warning"><strong>他のプラグインが作った WebP・AVIF</strong><p>このプラグインは、他のプラグインが作った WebP・AVIF を上書きも削除もしません。「すべて作り直す」でも中身は変わりません。作り直したいときは、そのファイルを作ったプラグインの機能などで先に消してから、一括変換を行ってください。</p></div>
 <h3>ctkimg の入手先が分からない・設定しても使えない</h3>
 <p>プラグイン一覧の「ctkimg の入手と設定」を開きます。<a href="ctkimg.html#download">サーバー別の ZIP</a> は解凍してから使います。WordPress にインストールする ZIP ではありません。</p>
 <p>「診断」の ctkimg 行が「—」なら場所が未設定です。「× 利用不可」なら <a href="ctkimg.html#help">備考の理由ごとの対処</a> を確認し、「動作確認をやり直す」を押します。</p>
@@ -74,7 +78,7 @@
         </nav>
         <footer class="manual-footer">
             <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-            <p>プラグイン: Kashiwazaki SEO Next-Gen Images v1.0.4</p>
+            <p>プラグイン: Kashiwazaki SEO Next-Gen Images v1.0.5</p>
         </footer>
     </main>
     <div class="lightbox"></div>

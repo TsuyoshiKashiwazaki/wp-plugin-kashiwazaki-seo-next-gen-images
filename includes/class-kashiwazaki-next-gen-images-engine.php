@@ -406,6 +406,8 @@ final class Kashiwazaki_Next_Gen_Images_Engine {
 			}
 
 			$result['engine'] = $engine;
+			// 元の画像に入っている情報（撮影者・著作権・撮影日時・機種・撮影場所など）を、変換したファイルに書き足す。どのエンジンでも同じ手順。
+			$result['metadata'] = Kashiwazaki_Next_Gen_Images_Metadata::carry( $src, $mime, $dest, $format, $result['width'], $result['height'], isset( $opts['origin'] ) ? $opts['origin'] : null, isset( $opts['metadata_max_bytes'] ) ? (int) $opts['metadata_max_bytes'] : 0 );
 			return $result;
 		}
 

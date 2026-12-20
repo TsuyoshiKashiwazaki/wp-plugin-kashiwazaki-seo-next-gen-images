@@ -3,7 +3,7 @@
 ![WordPress](https://img.shields.io/badge/WordPress-5.9%2B-blue.svg)
 ![PHP](https://img.shields.io/badge/PHP-7.4%2B-purple.svg)
 ![License](https://img.shields.io/badge/License-GPL--2.0--or--later-green.svg)
-![Version](https://img.shields.io/badge/version-1.0.4-blue.svg)
+![Version](https://img.shields.io/badge/version-1.0.5-blue.svg)
 
 WordPress のメディアライブラリの画像（JPEG・PNG・GIF・WebP）を、軽い次世代の画像形式 **WebP・AVIF** に変換し、対応しているブラウザにだけ軽い画像を表示するプラグインです。**元の画像は削除も変更もしません。**
 
@@ -28,6 +28,7 @@ WordPress のメディアライブラリの画像（JPEG・PNG・GIF・WebP）�
 - **軽い画像を表示**: ブラウザが使える形式を AVIF → WebP → 元の画像の順に選んで表示します。サーバーの設定ファイルの書き換えは不要で、ページキャッシュとも併用できます。
 - **配信テスト**: サーバーが WebP・AVIF を正しく送れるかを確かめ、問題がある形式は自動で表示を止めます。サーバーが種類を正しく送っていないときは、診断タブの「自動で直す」で直せます（画像フォルダの `.htaccess` に種類の指定を書き足します。先にテスト用のフォルダで試し、効かないサーバーでは何も変更しません）。
 - **安全な共存**: 元の画像は上書きも削除もしません。他の画像最適化プラグインが作ったファイルも上書き・削除しません。
+- **画像の中の情報を引き継ぐ**: 元の画像に入っている情報（撮影者・著作権・撮影日時・カメラの機種・撮影場所・説明文など。EXIF・XMP・IPTC）を、変換した WebP・AVIF にも入れます。
 - **診断画面**: サーバーの対応状況（GD・Imagick・ctkimg）、変換の実績（減った容量）を確認できます。
 - **外部変換（任意）**: PHP の GD・Imagick が WebP や AVIF を書き出せない環境でも、ctkimg で変換できます。
 
@@ -52,17 +53,17 @@ WordPress のメディアライブラリの画像（JPEG・PNG・GIF・WebP）�
 
 ## ctkimg
 
-### ダウンロード（v1.0.0）
+### ダウンロード
 
 **手元のパソコンではなく、WordPress が動くサーバーで選びます。** 例えば Windows から Linux x86_64 のレンタルサーバーを管理している場合は Linux 用です。プラグイン一覧の「ctkimg の入手と設定」を押すと、判定できた場合は該当する ZIP に「このサーバーの候補」と表示されます。
 
 | サーバー | ダウンロード | 解凍後に置くファイル |
 | --- | --- | --- |
-| Linux x86_64 | [Linux 用 ZIP](https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/download/v1.0.0/ctkimg-linux-x86_64.zip) | `ctkimg` |
-| Windows x64 | [Windows 用 ZIP](https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/download/v1.0.0/ctkimg-windows-x86_64.zip) | `ctkimg.exe` |
-| macOS 13 以降・Apple Silicon | [macOS 用 ZIP](https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/download/v1.0.0/ctkimg-macos-arm64.zip)（実機未確認、Developer ID 署名・公証なし） | `ctkimg` |
+| Linux x86_64 | [Linux 用 ZIP](https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/latest/download/ctkimg-linux-x86_64.zip) | `ctkimg` |
+| Windows x64 | [Windows 用 ZIP](https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/latest/download/ctkimg-windows-x86_64.zip) | `ctkimg.exe` |
+| macOS 13 以降・Apple Silicon | [macOS 用 ZIP](https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/latest/download/ctkimg-macos-arm64.zip)（実機未確認、Developer ID 署名・公証なし） | `ctkimg` |
 
-[配布ページ](https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/tag/v1.0.0) · [ZIP の照合用 SHA-256](https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/download/v1.0.0/SHA256SUMS.txt) · [画面写真付きの手順・エラーの対処](https://tsuyoshikashiwazaki.github.io/wp-plugin-kashiwazaki-seo-next-gen-images/ctkimg.html)
+[配布ページ（最新版）](https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/latest) · [ZIP の照合用 SHA-256](https://github.com/TsuyoshiKashiwazaki/cli-ctkimg/releases/latest/download/SHA256SUMS.txt) · [画面写真付きの手順・エラーの対処](https://tsuyoshikashiwazaki.github.io/wp-plugin-kashiwazaki-seo-next-gen-images/ctkimg.html)
 
 ctkimg は別配布です。「Code → Download ZIP」「Source code」や再リンク用の ZIP は不要です。対応する OS・CPU が一覧にない場合は、別の環境向けの ZIP を使わないでください。
 

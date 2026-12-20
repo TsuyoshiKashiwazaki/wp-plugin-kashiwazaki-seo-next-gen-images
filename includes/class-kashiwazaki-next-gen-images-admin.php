@@ -19,7 +19,6 @@ final class Kashiwazaki_Next_Gen_Images_Admin {
 	const MENU_TITLE   = 'Kashiwazaki SEO Next-Gen Images';
 	const CTKIMG_GUIDE = 'https://tsuyoshikashiwazaki.github.io/wp-plugin-kashiwazaki-seo-next-gen-images/ctkimg.html';
 	const CTKIMG_REPO  = 'https://github.com/TsuyoshiKashiwazaki/cli-ctkimg';
-	const CTKIMG_TAG   = 'v1.0.0';
 
 	/**
 	 * 画像フォルダの .htaccess に書き足す区画の名前（# BEGIN 〜 / # END 〜 の目印）。
@@ -644,7 +643,8 @@ final class Kashiwazaki_Next_Gen_Images_Admin {
 		} elseif ( 'Darwin' === PHP_OS_FAMILY && in_array( $cpu, array( 'arm64', 'aarch64' ), true ) ) {
 			$key = 'macos-arm64';
 		}
-		$base = self::CTKIMG_REPO . '/releases/download/' . self::CTKIMG_TAG . '/';
+		// 番号を固定せず、いつも最新の配布物を指す。
+		$base = self::CTKIMG_REPO . '/releases/latest/download/';
 		?>
 		<p><strong><?php esc_html_e( 'パソコンではなく、WordPress が動くサーバーに合わせて選びます。', 'wp-plugin-kashiwazaki-next-gen-images' ); ?></strong>
 			<?php esc_html_e( 'ビルドや SSH 操作は不要です。PHP からの外部プログラム実行と、作業用フォルダでのハードリンクが許可されているか、サーバー会社に確認してください。', 'wp-plugin-kashiwazaki-next-gen-images' ); ?></p>
@@ -660,7 +660,7 @@ final class Kashiwazaki_Next_Gen_Images_Admin {
 			<?php endforeach; ?>
 		</ul>
 		<p class="description"><?php esc_html_e( 'macOS は実機未確認で、Apple の Developer ID 署名・公証はありません。', 'wp-plugin-kashiwazaki-next-gen-images' ); ?><br>
-			<a href="<?php echo esc_url( self::CTKIMG_REPO . '/releases/tag/' . self::CTKIMG_TAG ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( 'GitHub: ctkimg ' . self::CTKIMG_TAG ); ?></a> ·
+			<a href="<?php echo esc_url( self::CTKIMG_REPO . '/releases/latest' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'GitHub: ctkimg の配布ページ（最新版）', 'wp-plugin-kashiwazaki-next-gen-images' ); ?></a> ·
 			<a href="<?php echo esc_url( $base . 'SHA256SUMS.txt' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'ファイルの照合用（SHA-256）', 'wp-plugin-kashiwazaki-next-gen-images' ); ?></a>
 		</p>
 		<?php

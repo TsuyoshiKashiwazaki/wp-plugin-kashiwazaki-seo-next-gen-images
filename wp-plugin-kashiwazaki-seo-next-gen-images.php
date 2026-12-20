@@ -3,7 +3,7 @@
  * Plugin Name: Kashiwazaki SEO Next-Gen Images
  * Plugin URI: https://www.tsuyoshikashiwazaki.jp
  * Description: 元の画像を残して WebP・AVIF を作り、対応ブラウザに配信します。GD・Imagick で作れない形式は、別途ダウンロードできる ctkimg で補えます。
- * Version: 1.0.4
+ * Version: 1.0.5
  * Author: 柏崎剛 (Tsuyoshi Kashiwazaki)
  * Author URI: https://www.tsuyoshikashiwazaki.jp/profile/
  * License: GPL-2.0-or-later
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KASHIWAZAKI_NEXT_GEN_IMAGES_VERSION', '1.0.4' );
+define( 'KASHIWAZAKI_NEXT_GEN_IMAGES_VERSION', '1.0.5' );
 define( 'KASHIWAZAKI_NEXT_GEN_IMAGES_FILE', __FILE__ );
 define( 'KASHIWAZAKI_NEXT_GEN_IMAGES_DIR', plugin_dir_path( __FILE__ ) );
 define( 'KASHIWAZAKI_NEXT_GEN_IMAGES_URL', plugin_dir_url( __FILE__ ) );
@@ -28,6 +28,7 @@ define( 'KASHIWAZAKI_NEXT_GEN_IMAGES_BASENAME', plugin_basename( __FILE__ ) );
 define( 'KASHIWAZAKI_NEXT_GEN_IMAGES_SLUG', 'wp-plugin-kashiwazaki-next-gen-images' );
 
 require_once KASHIWAZAKI_NEXT_GEN_IMAGES_DIR . 'includes/class-kashiwazaki-next-gen-images-settings.php';
+require_once KASHIWAZAKI_NEXT_GEN_IMAGES_DIR . 'includes/class-kashiwazaki-next-gen-images-metadata.php';
 require_once KASHIWAZAKI_NEXT_GEN_IMAGES_DIR . 'includes/class-kashiwazaki-next-gen-images-engine.php';
 require_once KASHIWAZAKI_NEXT_GEN_IMAGES_DIR . 'includes/class-kashiwazaki-next-gen-images-converter.php';
 require_once KASHIWAZAKI_NEXT_GEN_IMAGES_DIR . 'includes/class-kashiwazaki-next-gen-images-queue.php';
